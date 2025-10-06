@@ -1,0 +1,2605 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://bookstore.example.org/onto/bookstore"
+         xmlns="http://bookstore.example.org/onto/bookstore#">
+
+<owl:Ontology rdf:about="http://bookstore.example.org/onto/bookstore"/>
+
+<owl:ObjectProperty rdf:about="#hasAuthor">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Author"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasGenre">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Genre"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#purchases">
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#worksAt">
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="#Entity"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasOrder">
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="#Order"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#containsBook">
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#managedBy">
+  <rdfs:domain rdf:resource="#Inventory"/>
+  <rdfs:range rdf:resource="#Employee"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasInventory">
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="#Inventory"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#processedBy">
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="#Employee"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasPrice">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#availableQuantity">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Inventory"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#reorderLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Inventory"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#customerName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#employeeName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#bookTitle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isbn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#authorName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Author"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#genreName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Genre"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#orderDate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#orderStatus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#totalAmount">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#quantity">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#customerBudget">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#employeeRole">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#lastRestocked">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Inventory"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Entity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Person">
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Customer">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Employee">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Book">
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Order">
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Inventory">
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Genre">
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Author">
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Transaction">
+  <rdfs:subClassOf rdf:resource="#Entity"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#fiction">
+  <rdf:type rdf:resource="#Genre"/>
+  <genreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fiction</genreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mystery">
+  <rdf:type rdf:resource="#Genre"/>
+  <genreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mystery</genreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#science_fiction">
+  <rdf:type rdf:resource="#Genre"/>
+  <genreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Science Fiction</genreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#romance">
+  <rdf:type rdf:resource="#Genre"/>
+  <genreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Romance</genreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#agatha_christie">
+  <rdf:type rdf:resource="#Author"/>
+  <authorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Agatha Christie</authorName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#isaac_asimov">
+  <rdf:type rdf:resource="#Author"/>
+  <authorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Isaac Asimov</authorName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#jane_austen">
+  <rdf:type rdf:resource="#Author"/>
+  <authorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jane Austen</authorName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#stephen_king">
+  <rdf:type rdf:resource="#Author"/>
+  <authorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stephen King</authorName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#murder_on_orient_express">
+  <rdf:type rdf:resource="#Book"/>
+  <hasAuthor rdf:resource="#agatha_christie"/>
+  <hasGenre rdf:resource="#mystery"/>
+  <hasInventory rdf:resource="#inv_murder_orient"/>
+  <bookTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Orient Express Mystery</bookTitle>
+  <isbn rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-0-00-711931-7</isbn>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</hasPrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#foundation">
+  <rdf:type rdf:resource="#Book"/>
+  <hasAuthor rdf:resource="#isaac_asimov"/>
+  <hasGenre rdf:resource="#science_fiction"/>
+  <hasInventory rdf:resource="#inv_foundation"/>
+  <bookTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Foundation (Updated Edition)</bookTitle>
+  <isbn rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-0-553-80371-0</isbn>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</hasPrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pride_and_prejudice">
+  <rdf:type rdf:resource="#Book"/>
+  <hasAuthor rdf:resource="#jane_austen"/>
+  <hasGenre rdf:resource="#romance"/>
+  <hasInventory rdf:resource="#inv_pride_prejudice"/>
+  <bookTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pride &amp; Prejudice (Classic)</bookTitle>
+  <isbn rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-0-14-143951-8</isbn>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</hasPrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#the_shining">
+  <rdf:type rdf:resource="#Book"/>
+  <hasAuthor rdf:resource="#stephen_king"/>
+  <hasGenre rdf:resource="#fiction"/>
+  <hasInventory rdf:resource="#inv_shining"/>
+  <bookTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Shining (Reissue)</bookTitle>
+  <isbn rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-0-307-74365-9</isbn>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</hasPrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#inv_murder_orient">
+  <rdf:type rdf:resource="#Inventory"/>
+  <managedBy rdf:resource="#emp_carol"/>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</availableQuantity>
+  <reorderLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</reorderLevel>
+  <lastRestocked rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T21:28:43.659</lastRestocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#inv_foundation">
+  <rdf:type rdf:resource="#Inventory"/>
+  <managedBy rdf:resource="#emp_carol"/>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</availableQuantity>
+  <reorderLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</reorderLevel>
+  <lastRestocked rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T21:28:43.660</lastRestocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#inv_pride_prejudice">
+  <rdf:type rdf:resource="#Inventory"/>
+  <managedBy rdf:resource="#emp_carol"/>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</availableQuantity>
+  <reorderLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</reorderLevel>
+  <lastRestocked rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T21:28:43.660</lastRestocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#inv_shining">
+  <rdf:type rdf:resource="#Inventory"/>
+  <managedBy rdf:resource="#emp_carol"/>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</availableQuantity>
+  <reorderLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</reorderLevel>
+  <lastRestocked rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T21:28:43.660</lastRestocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#george_orwell">
+  <rdf:type rdf:resource="#Author"/>
+  <authorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">George Orwell</authorName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#harper_lee">
+  <rdf:type rdf:resource="#Author"/>
+  <authorName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Harper Lee</authorName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#nineteen_eighty_four">
+  <rdf:type rdf:resource="#Book"/>
+  <hasAuthor rdf:resource="#george_orwell"/>
+  <hasGenre rdf:resource="#science_fiction"/>
+  <hasInventory rdf:resource="#inv_1984"/>
+  <bookTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nineteen Eighty-Four (Annotated)</bookTitle>
+  <isbn rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-0-452-28423-4</isbn>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</hasPrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#inv_1984">
+  <rdf:type rdf:resource="#Inventory"/>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</availableQuantity>
+  <reorderLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</reorderLevel>
+  <lastRestocked rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T21:28:43.660</lastRestocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#to_kill_a_mockingbird">
+  <rdf:type rdf:resource="#Book"/>
+  <hasAuthor rdf:resource="#harper_lee"/>
+  <hasGenre rdf:resource="#fiction"/>
+  <hasInventory rdf:resource="#inv_mockingbird"/>
+  <bookTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To Kill a Mockingbird (Anniversary)</bookTitle>
+  <isbn rdf:datatype="http://www.w3.org/2001/XMLSchema#string">978-0-06-112008-4</isbn>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</hasPrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#inv_mockingbird">
+  <rdf:type rdf:resource="#Inventory"/>
+  <availableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</availableQuantity>
+  <reorderLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</reorderLevel>
+  <lastRestocked rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T21:28:43.661</lastRestocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#emp_alice">
+  <rdf:type rdf:resource="#Employee"/>
+  <employeeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alice Johnson</employeeName>
+  <employeeRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Manager</employeeRole>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#emp_bob">
+  <rdf:type rdf:resource="#Employee"/>
+  <employeeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bob Smith</employeeName>
+  <employeeRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sales Associate</employeeRole>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#emp_carol">
+  <rdf:type rdf:resource="#Employee"/>
+  <employeeName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Carol Brown</employeeName>
+  <employeeRole rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inventory Specialist</employeeRole>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_0">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_67a23404"/>
+  <hasOrder rdf:resource="#order_ef1b453e"/>
+  <hasOrder rdf:resource="#order_1a229720"/>
+  <hasOrder rdf:resource="#order_a27b4c57"/>
+  <hasOrder rdf:resource="#order_47b51218"/>
+  <hasOrder rdf:resource="#order_7d0baefa"/>
+  <hasOrder rdf:resource="#order_cc56c44b"/>
+  <hasOrder rdf:resource="#order_cc746f56"/>
+  <hasOrder rdf:resource="#order_91a200b2"/>
+  <hasOrder rdf:resource="#order_7e8a36c4"/>
+  <hasOrder rdf:resource="#order_7eccb0ea"/>
+  <hasOrder rdf:resource="#order_5def79a4"/>
+  <hasOrder rdf:resource="#order_aabb3422"/>
+  <hasOrder rdf:resource="#order_be0eccc4"/>
+  <hasOrder rdf:resource="#order_f01e99ee"/>
+  <hasOrder rdf:resource="#order_0a423517"/>
+  <hasOrder rdf:resource="#order_b6fd971a"/>
+  <hasOrder rdf:resource="#order_c955430b"/>
+  <hasOrder rdf:resource="#order_aa952623"/>
+  <hasOrder rdf:resource="#order_679a688c"/>
+  <hasOrder rdf:resource="#order_b873f62a"/>
+  <hasOrder rdf:resource="#order_52fe9c3f"/>
+  <hasOrder rdf:resource="#order_602cb403"/>
+  <hasOrder rdf:resource="#order_1d1794e1"/>
+  <hasOrder rdf:resource="#order_fa556968"/>
+  <hasOrder rdf:resource="#order_537aadf8"/>
+  <hasOrder rdf:resource="#order_803f31c3"/>
+  <hasOrder rdf:resource="#order_5ecd8fc1"/>
+  <hasOrder rdf:resource="#order_ec1c2441"/>
+  <hasOrder rdf:resource="#order_4b5922b3"/>
+  <hasOrder rdf:resource="#order_96e39406"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_A</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8112158149460562</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_1">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_f15185ac"/>
+  <hasOrder rdf:resource="#order_568997ff"/>
+  <hasOrder rdf:resource="#order_e0c9561a"/>
+  <hasOrder rdf:resource="#order_0810e0ef"/>
+  <hasOrder rdf:resource="#order_1cb6d099"/>
+  <hasOrder rdf:resource="#order_154be86c"/>
+  <hasOrder rdf:resource="#order_fd497f7a"/>
+  <hasOrder rdf:resource="#order_42c49df1"/>
+  <hasOrder rdf:resource="#order_a7b15b62"/>
+  <hasOrder rdf:resource="#order_fefe80d9"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_B</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.021290626720033</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_2">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_fcbff15d"/>
+  <hasOrder rdf:resource="#order_22d53360"/>
+  <hasOrder rdf:resource="#order_bcebd706"/>
+  <hasOrder rdf:resource="#order_e2b87c7a"/>
+  <hasOrder rdf:resource="#order_bfe08c87"/>
+  <hasOrder rdf:resource="#order_0def2590"/>
+  <hasOrder rdf:resource="#order_934375e6"/>
+  <hasOrder rdf:resource="#order_9617d4cd"/>
+  <hasOrder rdf:resource="#order_b1936d53"/>
+  <hasOrder rdf:resource="#order_6c67d493"/>
+  <hasOrder rdf:resource="#order_ea88ce9a"/>
+  <hasOrder rdf:resource="#order_3e660767"/>
+  <hasOrder rdf:resource="#order_181108a7"/>
+  <hasOrder rdf:resource="#order_9c21876e"/>
+  <hasOrder rdf:resource="#order_01bc298c"/>
+  <hasOrder rdf:resource="#order_3e693ac5"/>
+  <hasOrder rdf:resource="#order_f5cd7870"/>
+  <hasOrder rdf:resource="#order_90bcbd80"/>
+  <hasOrder rdf:resource="#order_d2588e5e"/>
+  <hasOrder rdf:resource="#order_b097f75f"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_C</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.0435182042943</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_3">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_bbdc4a63"/>
+  <hasOrder rdf:resource="#order_989934db"/>
+  <hasOrder rdf:resource="#order_e6a7d313"/>
+  <hasOrder rdf:resource="#order_697ad54b"/>
+  <hasOrder rdf:resource="#order_d7b3fb2d"/>
+  <hasOrder rdf:resource="#order_cc0a055f"/>
+  <hasOrder rdf:resource="#order_f035a19c"/>
+  <hasOrder rdf:resource="#order_f00d2b8c"/>
+  <hasOrder rdf:resource="#order_8631e218"/>
+  <hasOrder rdf:resource="#order_061eae1a"/>
+  <hasOrder rdf:resource="#order_21cea9b1"/>
+  <hasOrder rdf:resource="#order_3fd824a2"/>
+  <hasOrder rdf:resource="#order_6fd3caa0"/>
+  <hasOrder rdf:resource="#order_01aa2d46"/>
+  <hasOrder rdf:resource="#order_c9a08821"/>
+  <hasOrder rdf:resource="#order_46042a35"/>
+  <hasOrder rdf:resource="#order_014edd2d"/>
+  <hasOrder rdf:resource="#order_546cab38"/>
+  <hasOrder rdf:resource="#order_0a2f12ae"/>
+  <hasOrder rdf:resource="#order_dcdef645"/>
+  <hasOrder rdf:resource="#order_3812dbb4"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_D</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.835288577858723</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_4">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_86c11f46"/>
+  <hasOrder rdf:resource="#order_9b514386"/>
+  <hasOrder rdf:resource="#order_2ea2fac8"/>
+  <hasOrder rdf:resource="#order_05fc85b1"/>
+  <hasOrder rdf:resource="#order_354234ff"/>
+  <hasOrder rdf:resource="#order_9dd3b087"/>
+  <hasOrder rdf:resource="#order_79213be8"/>
+  <hasOrder rdf:resource="#order_eb644946"/>
+  <hasOrder rdf:resource="#order_4e388644"/>
+  <hasOrder rdf:resource="#order_08a8b45b"/>
+  <hasOrder rdf:resource="#order_9e9e6f5d"/>
+  <hasOrder rdf:resource="#order_f2dc2b74"/>
+  <hasOrder rdf:resource="#order_e35cc13e"/>
+  <hasOrder rdf:resource="#order_7179f77a"/>
+  <hasOrder rdf:resource="#order_fccf30c3"/>
+  <hasOrder rdf:resource="#order_20a0ddd4"/>
+  <hasOrder rdf:resource="#order_91996fd3"/>
+  <hasOrder rdf:resource="#order_e6e8fb9e"/>
+  <hasOrder rdf:resource="#order_a9b2499f"/>
+  <hasOrder rdf:resource="#order_c7f464b2"/>
+  <hasOrder rdf:resource="#order_89b4b39b"/>
+  <hasOrder rdf:resource="#order_aae7cd26"/>
+  <hasOrder rdf:resource="#order_3bea5a19"/>
+  <hasOrder rdf:resource="#order_a0d9fb58"/>
+  <hasOrder rdf:resource="#order_248544be"/>
+  <hasOrder rdf:resource="#order_f485d9e6"/>
+  <hasOrder rdf:resource="#order_b0135c6f"/>
+  <hasOrder rdf:resource="#order_5866f4f0"/>
+  <hasOrder rdf:resource="#order_b146131e"/>
+  <hasOrder rdf:resource="#order_2613176a"/>
+  <hasOrder rdf:resource="#order_9fc15dff"/>
+  <hasOrder rdf:resource="#order_548965cc"/>
+  <hasOrder rdf:resource="#order_5c1bdced"/>
+  <hasOrder rdf:resource="#order_b7e90c33"/>
+  <hasOrder rdf:resource="#order_ffea061c"/>
+  <hasOrder rdf:resource="#order_2882e93d"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_E</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.4665456996815003</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_5">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_92f92806"/>
+  <hasOrder rdf:resource="#order_d707abb7"/>
+  <hasOrder rdf:resource="#order_83ea09b4"/>
+  <hasOrder rdf:resource="#order_ff9364a7"/>
+  <hasOrder rdf:resource="#order_c96ffc6a"/>
+  <hasOrder rdf:resource="#order_e8d30397"/>
+  <hasOrder rdf:resource="#order_8521f98a"/>
+  <hasOrder rdf:resource="#order_dd2dae62"/>
+  <hasOrder rdf:resource="#order_7be42050"/>
+  <hasOrder rdf:resource="#order_017a34cd"/>
+  <hasOrder rdf:resource="#order_5e61a281"/>
+  <hasOrder rdf:resource="#order_cca75b72"/>
+  <hasOrder rdf:resource="#order_e73e8827"/>
+  <hasOrder rdf:resource="#order_1becb2c7"/>
+  <hasOrder rdf:resource="#order_6f634553"/>
+  <hasOrder rdf:resource="#order_2a6b0420"/>
+  <hasOrder rdf:resource="#order_8aaee50f"/>
+  <hasOrder rdf:resource="#order_59725e4a"/>
+  <hasOrder rdf:resource="#order_19f8dd7e"/>
+  <hasOrder rdf:resource="#order_a0591f8d"/>
+  <hasOrder rdf:resource="#order_c93ed159"/>
+  <hasOrder rdf:resource="#order_4ba79ff4"/>
+  <hasOrder rdf:resource="#order_bd6778c2"/>
+  <hasOrder rdf:resource="#order_ab32c343"/>
+  <hasOrder rdf:resource="#order_d8397b68"/>
+  <hasOrder rdf:resource="#order_7d6dcf11"/>
+  <hasOrder rdf:resource="#order_0ef2a6cc"/>
+  <hasOrder rdf:resource="#order_6a0f40dc"/>
+  <hasOrder rdf:resource="#order_39647554"/>
+  <hasOrder rdf:resource="#order_788b2617"/>
+  <hasOrder rdf:resource="#order_a261b7ff"/>
+  <hasOrder rdf:resource="#order_9fbb2c6b"/>
+  <hasOrder rdf:resource="#order_88c37bcc"/>
+  <hasOrder rdf:resource="#order_cfd83ed9"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_F</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.2939384907493654</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_6">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_843b0069"/>
+  <hasOrder rdf:resource="#order_fbef6831"/>
+  <hasOrder rdf:resource="#order_59cb1b00"/>
+  <hasOrder rdf:resource="#order_8768fcc7"/>
+  <hasOrder rdf:resource="#order_5d0791ab"/>
+  <hasOrder rdf:resource="#order_90418dfd"/>
+  <hasOrder rdf:resource="#order_f9855280"/>
+  <hasOrder rdf:resource="#order_2d940d73"/>
+  <hasOrder rdf:resource="#order_9936e48b"/>
+  <hasOrder rdf:resource="#order_a1fbac6b"/>
+  <hasOrder rdf:resource="#order_89ae278a"/>
+  <hasOrder rdf:resource="#order_97f2729d"/>
+  <hasOrder rdf:resource="#order_e12f054f"/>
+  <hasOrder rdf:resource="#order_68fe93a8"/>
+  <hasOrder rdf:resource="#order_863e48fc"/>
+  <hasOrder rdf:resource="#order_6cf374dc"/>
+  <hasOrder rdf:resource="#order_7fdf7557"/>
+  <hasOrder rdf:resource="#order_0c2ef2e3"/>
+  <hasOrder rdf:resource="#order_8cb9be01"/>
+  <hasOrder rdf:resource="#order_b712881f"/>
+  <hasOrder rdf:resource="#order_6183f1ae"/>
+  <hasOrder rdf:resource="#order_3d9daaa1"/>
+  <hasOrder rdf:resource="#order_84fe67be"/>
+  <hasOrder rdf:resource="#order_df2aea23"/>
+  <hasOrder rdf:resource="#order_3ff97bc7"/>
+  <hasOrder rdf:resource="#order_5e670563"/>
+  <hasOrder rdf:resource="#order_574f18ed"/>
+  <hasOrder rdf:resource="#order_3fbbc9d3"/>
+  <hasOrder rdf:resource="#order_7ae3c2ed"/>
+  <hasOrder rdf:resource="#order_6d604995"/>
+  <hasOrder rdf:resource="#order_c8829113"/>
+  <hasOrder rdf:resource="#order_56cd98fa"/>
+  <hasOrder rdf:resource="#order_c32a3635"/>
+  <hasOrder rdf:resource="#order_37418f3c"/>
+  <hasOrder rdf:resource="#order_03ad55d8"/>
+  <hasOrder rdf:resource="#order_56d8233d"/>
+  <hasOrder rdf:resource="#order_2b45eee0"/>
+  <hasOrder rdf:resource="#order_b8608315"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_G</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.161548124581481</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_7">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_56decdc7"/>
+  <hasOrder rdf:resource="#order_7f9b2a4f"/>
+  <hasOrder rdf:resource="#order_39e01825"/>
+  <hasOrder rdf:resource="#order_22cccbdb"/>
+  <hasOrder rdf:resource="#order_20c5a23b"/>
+  <hasOrder rdf:resource="#order_bb38cf1f"/>
+  <hasOrder rdf:resource="#order_a1960aa2"/>
+  <hasOrder rdf:resource="#order_332a65a4"/>
+  <hasOrder rdf:resource="#order_8f759b91"/>
+  <hasOrder rdf:resource="#order_7a3fbb41"/>
+  <hasOrder rdf:resource="#order_1d70b2b4"/>
+  <hasOrder rdf:resource="#order_31c9e883"/>
+  <hasOrder rdf:resource="#order_a2504c49"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_H</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.4626599155299367</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_8">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_b93a8383"/>
+  <hasOrder rdf:resource="#order_29cd1c5f"/>
+  <hasOrder rdf:resource="#order_93ce9cfb"/>
+  <hasOrder rdf:resource="#order_8ff92138"/>
+  <hasOrder rdf:resource="#order_ba104e04"/>
+  <hasOrder rdf:resource="#order_93d05774"/>
+  <hasOrder rdf:resource="#order_aab3c939"/>
+  <hasOrder rdf:resource="#order_25a1811d"/>
+  <hasOrder rdf:resource="#order_e4db3501"/>
+  <hasOrder rdf:resource="#order_5fa04627"/>
+  <hasOrder rdf:resource="#order_60b5c653"/>
+  <hasOrder rdf:resource="#order_6b38e6a2"/>
+  <hasOrder rdf:resource="#order_ee9513e3"/>
+  <hasOrder rdf:resource="#order_cc378654"/>
+  <hasOrder rdf:resource="#order_4af0ec72"/>
+  <hasOrder rdf:resource="#order_0852aaec"/>
+  <hasOrder rdf:resource="#order_1d5f1970"/>
+  <hasOrder rdf:resource="#order_4c8dc838"/>
+  <hasOrder rdf:resource="#order_2af26248"/>
+  <hasOrder rdf:resource="#order_c616f229"/>
+  <hasOrder rdf:resource="#order_90a8e1c0"/>
+  <hasOrder rdf:resource="#order_8ac36f7a"/>
+  <hasOrder rdf:resource="#order_c3c8b232"/>
+  <hasOrder rdf:resource="#order_7ce87d10"/>
+  <hasOrder rdf:resource="#order_7dbe5534"/>
+  <hasOrder rdf:resource="#order_75ed8773"/>
+  <hasOrder rdf:resource="#order_c8ddd580"/>
+  <hasOrder rdf:resource="#order_f8530213"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_I</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.690618362232451</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#customer_customer_9">
+  <rdf:type rdf:resource="#Customer"/>
+  <hasOrder rdf:resource="#order_33084eff"/>
+  <hasOrder rdf:resource="#order_88784e10"/>
+  <hasOrder rdf:resource="#order_2eff51bb"/>
+  <hasOrder rdf:resource="#order_4f094ade"/>
+  <hasOrder rdf:resource="#order_33551cd7"/>
+  <hasOrder rdf:resource="#order_176f479a"/>
+  <hasOrder rdf:resource="#order_6740cd88"/>
+  <hasOrder rdf:resource="#order_39cc124e"/>
+  <hasOrder rdf:resource="#order_9197a329"/>
+  <hasOrder rdf:resource="#order_02189237"/>
+  <hasOrder rdf:resource="#order_ae042cb7"/>
+  <customerName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer_J</customerName>
+  <customerBudget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6056663325684362</customerBudget>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_bbdc4a63">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.328</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_86c11f46">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.433</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_92f92806">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.434</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_33084eff">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.437</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_56decdc7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.539</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_843b0069">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.540</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_989934db">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.542</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e6a7d313">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.671</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9b514386">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.672</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f15185ac">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.673</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_d707abb7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.675</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_88784e10">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.795</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_67a23404">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.796</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_fcbff15d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.898</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_83ea09b4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.900</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_697ad54b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.901</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b93a8383">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.903</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_568997ff">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:37.904</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_fbef6831">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.031</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_29cd1c5f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.155</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7f9b2a4f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.156</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_2ea2fac8">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.158</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ef1b453e">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.609</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_05fc85b1">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.611</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ff9364a7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.611</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_354234ff">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.713</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_1a229720">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.716</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_59cb1b00">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.717</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_93ce9cfb">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:38.820</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_8768fcc7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.091</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a27b4c57">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.092</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9dd3b087">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.195</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_22d53360">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.430</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_79213be8">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.585</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_8ff92138">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.586</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c96ffc6a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.587</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e8d30397">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.802</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_eb644946">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.957</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_bcebd706">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:39.958</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_47b51218">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:40.272</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7d0baefa">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:40.549</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ba104e04">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:40.550</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_5d0791ab">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:40.688</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e2b87c7a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:40.811</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_90418dfd">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:40.812</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_8521f98a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:40.915</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f9855280">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:40.917</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_93d05774">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:41.075</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_cc56c44b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:41.291</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_2d940d73">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:41.393</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_4e388644">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:41.394</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_cc746f56">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:41.396</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9936e48b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:41.498</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_aab3c939">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:41.704</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a1fbac6b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:41.806</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_dd2dae62">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:42.014</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_bfe08c87">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:42.014</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_89ae278a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:20:44.150</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_08a8b45b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:45.878</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_2eff51bb">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:45.980</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_39e01825">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:45.983</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_97f2729d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.125</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_25a1811d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.227</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_d7b3fb2d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.227</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_4f094ade">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.229</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_22cccbdb">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.230</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e4db3501">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.357</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e0c9561a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.374</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_cc0a055f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.376</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7be42050">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.381</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_91a200b2">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.486</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_5fa04627">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.490</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9e9e6f5d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.597</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f035a19c">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.603</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f00d2b8c">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.708</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_0810e0ef">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.810</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_60b5c653">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:46.956</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_0def2590">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:47.062</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7e8a36c4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:47.064</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7eccb0ea">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:47.325</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_934375e6">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T19:28:47.326</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_5def79a4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:29.794</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_33551cd7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:29.976</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e12f054f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:29.977</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6b38e6a2">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:29.980</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f2dc2b74">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:29.984</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_1cb6d099">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.102</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_017a34cd">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.206</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_8631e218">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.211</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_154be86c">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.329</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_5e61a281">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.334</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_68fe93a8">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.496</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_061eae1a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.499</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9617d4cd">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.502</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ee9513e3">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.607</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_aabb3422">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.609</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_863e48fc">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.713</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_21cea9b1">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.716</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_176f479a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.720</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_cc378654">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.725</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_cca75b72">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.882</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_20c5a23b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.989</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_be0eccc4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.990</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6cf374dc">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:30.992</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b1936d53">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:31.347</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e35cc13e">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:31.348</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_bb38cf1f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:31.580</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6c67d493">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:31.685</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7179f77a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:31.689</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e73e8827">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:31.692</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f01e99ee">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:31.795</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7fdf7557">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:31.800</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_1becb2c7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.021</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_fccf30c3">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.023</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_20a0ddd4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.125</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_91996fd3">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.262</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a1960aa2">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.264</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ea88ce9a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.265</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_3fd824a2">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.266</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_4af0ec72">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.388</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_0c2ef2e3">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.390</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_e6e8fb9e">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.651</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6f634553">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.774</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_2a6b0420">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.898</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_0852aaec">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.900</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a9b2499f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:02:32.901</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_0a423517">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.045</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c7f464b2">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.150</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_8cb9be01">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.152</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_3e660767">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.370</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_fd497f7a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.372</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b6fd971a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.376</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_89b4b39b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.378</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6740cd88">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.382</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_42c49df1">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.487</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_332a65a4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.490</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6fd3caa0">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.611</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_39cc124e">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.616</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_aae7cd26">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.719</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c955430b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.720</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_8f759b91">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.850</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7a3fbb41">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.972</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_aa952623">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.978</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_01aa2d46">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:52.981</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_181108a7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:53.084</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c9a08821">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:53.388</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_8aaee50f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:53.497</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_46042a35">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:53.501</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_1d5f1970">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:53.623</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_59725e4a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:53.626</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b712881f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:53.969</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_3bea5a19">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.072</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_679a688c">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.074</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_4c8dc838">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.366</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_19f8dd7e">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.368</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6183f1ae">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.470</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a0d9fb58">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.472</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9c21876e">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.476</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_01bc298c">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.599</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_248544be">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.739</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b873f62a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.862</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_3d9daaa1">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.964</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_2af26248">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.990</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f485d9e6">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.993</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a0591f8d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:54.995</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c93ed159">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.106</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c616f229">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.231</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b0135c6f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.372</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_90a8e1c0">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.552</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_8ac36f7a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.698</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_4ba79ff4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.700</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_84fe67be">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.704</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_df2aea23">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.821</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_52fe9c3f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.822</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_bd6778c2">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.834</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ab32c343">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.978</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_3ff97bc7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:55.980</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_d8397b68">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:56.205</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_5e670563">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:57.346</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_3e693ac5">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:57.348</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_574f18ed">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:57.450</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_3fbbc9d3">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:57.936</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_602cb403">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:55:59.783</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c3c8b232">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.092</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_5866f4f0">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.094</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f5cd7870">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.096</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_014edd2d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.200</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_90bcbd80">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.203</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7ce87d10">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.206</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9197a329">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.209</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_1d1794e1">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.210</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_1d70b2b4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.314</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_fa556968">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.315</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_02189237">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.322</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_546cab38">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.429</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7ae3c2ed">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.430</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_537aadf8">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.532</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a7b15b62">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.534</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ae042cb7">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.536</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6d604995">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.538</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7dbe5534">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.539</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_0a2f12ae">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.646</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_d2588e5e">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.648</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_75ed8773">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.650</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_31c9e883">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.652</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b146131e">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.754</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_2613176a">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.860</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b097f75f">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.862</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9fc15dff">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:22.967</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_548965cc">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.082</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_7d6dcf11">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.085</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_5c1bdced">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.196</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_dcdef645">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.200</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c8829113">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.329</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_803f31c3">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.478</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_0ef2a6cc">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.479</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c8ddd580">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.583</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_56cd98fa">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.584</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_fefe80d9">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.775</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b7e90c33">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.778</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ffea061c">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.920</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_c32a3635">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.922</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_f8530213">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#murder_on_orient_express"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:23.925</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_6a0f40dc">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:24.029</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_3812dbb4">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:24.199</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_39647554">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:24.596</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_37418f3c">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:25.651</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a2504c49">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:25.653</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_03ad55d8">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:25.958</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_788b2617">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:26.061</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_a261b7ff">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:26.301</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_2882e93d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:26.661</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_9fbb2c6b">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:27.112</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_56d8233d">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:27.213</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_88c37bcc">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:27.215</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_5ecd8fc1">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#to_kill_a_mockingbird"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:27.344</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_ec1c2441">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#foundation"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:27.963</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_2b45eee0">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:28.290</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_b8608315">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:30.167</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_4b5922b3">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#the_shining"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:32.014</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_96e39406">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#nineteen_eighty_four"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:32.415</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.99</totalAmount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#order_cfd83ed9">
+  <rdf:type rdf:resource="#Order"/>
+  <containsBook rdf:resource="#pride_and_prejudice"/>
+  <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-10-06T20:57:32.663</orderDate>
+  <orderStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pending</orderStatus>
+  <totalAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.99</totalAmount>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
